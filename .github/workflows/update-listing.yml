@@ -1,0 +1,67 @@
+name: Update the listing to the latest release
+
+# Every few hours, and on demand: when dsblank/gramps-connect has published
+# a release and its tiny-host image is built, point the Gramps Connect
+# listing at that image and bump its version, so Umbrel offers it as an
+# update. scripts/update-listing.sh does the work; this checks the result
+# with Umbrel's own linter before committing it.
+#
+# Everything it reads is public, and it only writes to this repository, so
+# it needs no secrets.
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version to list, e.g. 1.18.0 (default: the latest release)"
+        required: false
+      image_tag:
+        description: "Image tag to pin instead of tiny-host-<release commit>, e.g. a rebuild"
+        required: false
+      force:
+        description: "Update even if the listing already has this version"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-listing
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Point the listing at the release's image
+        id: update
+        env:
+          VERSION: ${{ inputs.version }}
+          IMAGE_TAG: ${{ inputs.image_tag }}
+          FORCE: ${{ inputs.force && '1' || '' }}
+        run: scripts/update-listing.sh
+
+      - name: Check it with Umbrel's linter
+        if: steps.update.outputs.version != ''
+        run: |
+          git clone --depth 1 https://github.com/getumbrel/umbrel-apps.git "$RUNNER_TEMP/umbrel-apps"
+          cd "$RUNNER_TEMP/umbrel-apps"
+          npm install --no-save --no-audit --no-fund yaml
+          rm -rf gramps-connect
+          cp -r "$GITHUB_WORKSPACE/gramps-connect" .
+          node .tools/lint-apps.mjs gramps-connect --check-images
+
+      - name: Commit
+        if: steps.update.outputs.version != ''
+        run: |
+          if git diff --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Gramps Connect ${{ steps.update.outputs.version }}"
+          git push
