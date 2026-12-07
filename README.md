@@ -1,0 +1,21 @@
+# Gramps Connect for Umbrel
+
+A [community app store](https://github.com/getumbrel/umbrel-community-app-store)
+for [umbrelOS](https://umbrel.com) with one app:
+[Gramps Connect](https://github.com/dsblank/gramps-connect), your Gramps family
+tree in the browser, shared with your family.
+
+## Adding it to your Umbrel
+
+1. In umbrelOS, open the **App Store**.
+2. Open the **⋯** menu and choose **Community App Stores**.
+3. Paste `https://github.com/dsblank/gramps-connect-umbrel` and click **Add**.
+4. Open **Gramps Connect** from the new store and click **Install**.
+
+The first time you open it, create the administrator account. It runs on
+x86_64 and 64-bit ARM (such as a Raspberry Pi 4 or 5), and needs about 1 GB of
+memory while importing a large tree.
+
+Questions and problems: the
+[Gramps Connect forum](https://gramps.discourse.group/c/gramps-connect/35) or
+[issues](https://github.com/dsblank/gramps-connect/issues).
