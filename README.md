@@ -1,5 +1,10 @@
 # Gramps Connect for Umbrel
 
+<p>
+  <a href="https://github.com/sponsors/dsblank"><img alt="Sponsor on GitHub" src="https://img.shields.io/badge/Sponsor-db61a2?style=for-the-badge&logo=githubsponsors&logoColor=white"></a>
+  <a href="https://ko-fi.com/dsblank"><img alt="Support on Ko-fi" src="https://img.shields.io/badge/Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white"></a>
+</p>
+
 A [community app store](https://github.com/getumbrel/umbrel-community-app-store)
 for [umbrelOS](https://umbrel.com) with one app:
 [Gramps Connect](https://github.com/dsblank/gramps-connect), your Gramps family
