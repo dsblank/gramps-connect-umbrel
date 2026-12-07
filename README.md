@@ -19,3 +19,11 @@ memory while importing a large tree.
 Questions and problems: the
 [Gramps Connect forum](https://gramps.discourse.group/c/gramps-connect/35) or
 [issues](https://github.com/dsblank/gramps-connect/issues).
+
+## Updates
+
+New Gramps Connect releases are listed here automatically. A workflow
+(`.github/workflows/update-listing.yml`) checks every three hours: once a
+release's image is published, it points the listing at that image and
+updates its version, after checking it with Umbrel's own linter. Umbrel
+then offers the new version as an update.
