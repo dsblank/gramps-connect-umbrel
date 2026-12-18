@@ -7,7 +7,8 @@ name: Update the listing to the latest release
 # with Umbrel's own linter before committing it.
 #
 # Everything it reads is public, and it only writes to this repository, so
-# it needs no secrets.
+# it needs no secrets of its own; it passes the run's built-in token to the
+# GitHub API so shared runners don't hit the anonymous rate limit.
 on:
   schedule:
     - cron: "17 */3 * * *"
@@ -42,6 +43,7 @@ jobs:
           VERSION: ${{ inputs.version }}
           IMAGE_TAG: ${{ inputs.image_tag }}
           FORCE: ${{ inputs.force && '1' || '' }}
+          GH_TOKEN: ${{ github.token }}
         run: scripts/update-listing.sh
 
       - name: Check it with Umbrel's linter
