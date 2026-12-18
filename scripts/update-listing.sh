@@ -14,13 +14,17 @@
 #      Update button.
 #
 # It only edits files; the workflow lints and commits them. Everything it
-# reads is public, so it needs no token.
+# reads is public, so it works without a token. When GH_TOKEN is set (the
+# workflow passes the run's own token), the GitHub API calls use it, because
+# unauthenticated calls from shared runners can hit GitHub's rate limit and
+# fail with a 403.
 #
 # Environment (all optional):
 #   VERSION    release version to use, e.g. 1.18.0 (default: the latest)
 #   IMAGE_TAG  image tag to pin instead of tiny-host-<release commit>,
 #              e.g. a rebuild of the same version
 #   FORCE=1    update even if the listing already has this version
+#   GH_TOKEN   token for api.github.com, to avoid its anonymous rate limit
 set -euo pipefail
 
 REPO=dsblank/gramps-connect
@@ -29,7 +33,13 @@ APP_DIR="$(dirname "$0")/../gramps-connect"
 COMPOSE="$APP_DIR/docker-compose.yml"
 MANIFEST="$APP_DIR/umbrel-app.yml"
 
-api() { curl -fsSL -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$REPO/$1"; }
+# The token goes only to api.github.com, never to ghcr.io.
+api() {
+    local auth=()
+    [ -n "${GH_TOKEN:-}" ] && auth=(-H "Authorization: Bearer $GH_TOKEN")
+    curl -fsSL -H "Accept: application/vnd.github+json" "${auth[@]}" \
+        "https://api.github.com/repos/$REPO/$1"
+}
 json() { python3 -c "import json,sys; print(json.load(sys.stdin)$1)"; }
 
 if [ -z "${VERSION:-}" ]; then
