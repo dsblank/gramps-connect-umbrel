@@ -10,7 +10,7 @@ services:
     # The tiny-host image: Gramps Connect in one container, with its trees
     # as SQLite files and its background jobs (imports, exports, reports)
     # in a worker inside the same container. Built for amd64 and arm64.
-    image: ghcr.io/dsblank/gramps-connect:tiny-host-1.34.1@sha256:96755de7b498ffc09e6bd2201ab7685346a9cfd6cad227d9887bbc0fc64a735c
+    image: ghcr.io/dsblank/gramps-connect:tiny-host-1.35.0@sha256:5030a53211f578f5bb5d9521f051d24fc21d8b98f88a968db51e0eda8f1edf63
     restart: on-failure
     # Lets a running import or report finish its current write.
     stop_grace_period: 30s
